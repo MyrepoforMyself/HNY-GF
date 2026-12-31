@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Happy New Year 2027 for u</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff3f7;--card:#fff;--ink:#6b3f5e;--pink:#ff6f9c;--env:#ffc2d4;--env2:#ffa9c2}
+*{box-sizing:border-box;font-family:'Mali',cursive;touch-action:manipulation}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg);color:var(--ink);text-align:center}
+main{width:100%;max-width:420px}
+.page{display:none}.page.on{display:block}
+h1{font-size:2rem;margin:0 0 56px}
+h2{font-size:1.3rem;line-height:1.7}
+button{border:0;border-radius:999px;background:var(--pink);color:#fff;font-size:1.1rem;font-weight:600;padding:.6em 1.4em;cursor:pointer;transition:all .25s}
+button:disabled{opacity:.6}
+.env{position:relative;width:100%;height:230px;padding:0;border-radius:14px;background:var(--env)}
+.flap{position:absolute;inset:0 0 auto;height:130px;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;border-radius:14px 14px 0 0}
+.heart{position:absolute;top:92px;left:50%;transform:translateX(-50%);font-size:2.6rem}
+.to{position:absolute;bottom:24px;left:12px;right:12px;color:#fff;text-shadow:0 1px 3px #7a2744}
+.env.open .flap{transform:rotateX(180deg)}
+.dots{display:flex;justify-content:center;gap:10px;margin:16px 0}
+.dots span{width:36px;height:44px;border-radius:12px;background:var(--card);font-size:1.5rem;line-height:44px}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
+.pad button{height:64px;padding:0;font-size:1.5rem;background:var(--card);color:var(--ink)}
+.msg{min-height:1.7em;color:var(--ink);font-weight:600}
+small{display:block;margin-top:12px}
+.gif{display:flex;align-items:center;justify-content:center;width:170px;height:170px;margin:0 auto 16px;border-radius:24px;overflow:hidden;border:3px dashed var(--pink);font-size:.85rem}
+.gif img{width:100%;height:100%;object-fit:cover}
+.letter{background:var(--card);border-radius:20px;padding:24px;line-height:2;margin-bottom:20px;text-align:left}
+.choices{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;min-height:130px}
+.choices.col{flex-direction:column}
+textarea{width:100%;min-height:130px;border:3px solid var(--env);border-radius:18px;padding:14px;font-size:1rem;background:var(--card);color:var(--ink);margin-bottom:16px}
+.love{font-size:2.2rem;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{background:linear-gradient(135deg,#fff0f5,#fff9e8,#eef6ff,#f8efff);background-size:300% 300%;animation:sky 14s ease infinite;overflow-x:hidden}
+main{position:relative;z-index:1}
+h1{color:var(--pink);text-shadow:0 3px 0 #fff,0 0 22px #ffc2d4}
+button,.letter,.dots span{box-shadow:0 6px 18px #ff8fb340}
+button:active{scale:.92}
+.page.on{animation:pop .5s ease}
+.env:not(.open),.gif{animation:bob 3s ease-in-out infinite}
+.heart{animation:beat 1.2s infinite}
+.shake{animation:shake .4s}
+.fx{position:fixed;pointer-events:none;z-index:2}
+@keyframes sky{50%{background-position:100% 100%}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+@keyframes bob{50%{translate:0 -8px}}
+@keyframes beat{50%{scale:1.25}}
+@keyframes shake{25%{translate:-10px}75%{translate:10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fx{display:none}}
+.nw,#yes,#no,#more,#send{white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+  <section class="page on" id="home">
+    <h1>Happy New Year 2027 for u</h1>
+    <button class="env" id="env">
+      <span class="flap"></span><span class="heart">💗</span>
+      <span class="to" data-th>จดหมายถึง คนน่ารัก|ที่ชื่อมุก</span>
+    </button>
+  </section>
+
+  <section class="page" id="lock">
+    <h2 data-th>I เกิด|วันไหน|น้าา</h2>
+    <div class="dots" id="dots"></div>
+    <p class="msg" id="lockMsg" aria-live="polite"></p>
+    <div class="pad" id="pad"></div>
+    <small data-th>ตัวอย่างนะ 2 กันยา 54 รหัสคือ 020954</small>
+  </section>
+
+  <section class="page" id="letter">
+    <div class="gif" id="gifLetter"></div>
+    <div class="letter" data-th>Happy New Year for u นะ ปีใหม่|ขอให้เจอ|แต่อะไรดีๆ|ละนะ ขอให้|สุขภาพดี|ไม่ป่วยง่าย|นะ u อยาก|ทำอะไร|ก็เป็น|กำลังใจให้|ขอให้|ทำสำเร็จ|ละนะ ขอให้ u มีความสุข|ทั้งปี|ยิ้มเยอะๆ|ละนะ ขอบคุณ|ที่มี U เข้ามานะ เป็นคน|ที่คอย|เป็นห่วง ให้กำลังใจ morning ตอนเช้า เข้าใจ|ในตัว I หลายๆ|อย่าง|ละนะ ขอบคุณ|ที่ I มี|คนน่ารัก|แบบ u อยู่|ละนะ เป็นคน|น่ารัก|น่ากอด|น่าเอาใจใส่|แบบนี้|ต่อไปนะ</div>
+    <button id="more">ยังมีอีกน้าา</button>
+  </section>
+
+  <section class="page" id="quiz">
+    <div class="gif" id="gifQuiz"></div>
+    <h2 id="qText"></h2>
+    <div class="choices" id="choices"><button id="yes"></button><button id="no"></button></div>
+  </section>
+
+  <section class="page" id="ask">
+    <div class="gif" id="gifAsk"></div>
+    <h2 data-th>U มีอะไร|อยากจะ|บอก I ไหมนะ</h2>
+    <textarea id="answer" placeholder="พิมพ์ตรงนี้ได้เลยน้าา"></textarea>
+    <input id="trap" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button id="send">สุดท้ายแล้วน้าา</button>
+    <p class="msg" id="sendMsg" aria-live="polite"></p>
+  </section>
+
+  <section class="page" id="end">
+    <div class="gif" id="gifEnd"></div>
+    <h2 class="love">Love U มากๆนะ</h2>
+    <small data-th>หมดแล้ว|ละนะ เป็น|ยังไงบ้าง|อย่าลืม|กลับไปตอบ|ด้วยน้าา</small>
+  </section>
+</main>
+
+<script>
+/* ========== แก้ตรงนี้ ========== */
+const ACCESS_KEY = "8fa68f563444ee1a97ac785021892056a79787f25f33737e4afa0a514aa46091";   // คีย์จาก SilentForms
+
+const GIFS = {   // วางลิงก์รูปไว้ในเครื่องหมาย ""
+  letter: "https://myrepoformyself.github.io/HNY-GF/pic/f644c9b00d8a1f364bca564fa8cac797_240w.gif",    // หน้าจดหมาย
+  q1: ["https://myrepoformyself.github.io/HNY-GF/pic/q1/1d142cf294c4e3cee1b12f7832ba3dd8.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q1/ede70d9c7045aa7302fddc6a4e30d9a5.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q1/371ba37e13f61a5952a81755d8a38208_360w.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q1/5cafc9fcc9dd18fb880f53060ac46523.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q1/15462ed447e25356837b32a7e22e538f.gif"],   // ตอนแรก, กดไม่เป็นครั้งที่ 1, 2, 3, 4
+  q2: ["https://myrepoformyself.github.io/HNY-GF/pic/q2/188de8a939905e8406efed3b3bc2262c.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q2/c0a9da48c40047252159eb7e85c1d9f8.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q2/c1a9f06cf87f5bd18078d2b86ffedde7.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q2/3c84f9817f211f0cbc45bcb00cb52761.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q2/83bc97fb61be0d4e06868003b1bb21f6.gif"],
+  q3: ["https://myrepoformyself.github.io/HNY-GF/pic/q3/dd61ec6a00b8cec5724205ab47362978.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q3/picq3.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q3/42a4693c203a0cf35fd841e97d5729ef.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q3/e27945544906d38e6459038200f4f3ed.gif", "https://myrepoformyself.github.io/HNY-GF/pic/q3/6526a31754a5014298a5ae528300629b.gif"],
+  q4: "https://myrepoformyself.github.io/HNY-GF/pic/5d4c979dda3066f16e56bad62efa6367.gif",        // หน้าพิมพ์คำตอบ
+  end: "https://myrepoformyself.github.io/HNY-GF/pic/158303d20b29302f71feec4f569fee48.gif"        // หน้าสุดท้าย
+};
+/* ============================== */
+
+const PASSCODE = "100654";
+const $ = id => document.getElementById(id);
+const show = id => {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
+  scrollTo(0, 0);
+};
+function gif(id, url, name) {
+  const box = $(id);
+  box.style.borderStyle = url ? "none" : "dashed";
+  if (url) {
+    const img = new Image();
+    img.src = url; img.alt = "";
+    box.replaceChildren(img);
+  } else box.textContent = "ที่ใส่ GIF: " + name;
+}
+
+/* เอฟเฟกต์ */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fx(char, x, y, frames, ms) {
+  if (calm) return;
+  const e = document.createElement("span");
+  e.className = "fx"; e.textContent = char;
+  e.style.cssText = `left:${x}px;top:${y}px;font-size:${12 + Math.random() * 18}px`;
+  document.body.appendChild(e);
+  e.animate(frames, {duration: ms, easing: "ease-out", fill: "forwards"}).onfinish = () => e.remove();
+}
+function burst(x = innerWidth / 2, y = innerHeight / 2) {
+  const icons = ["💗", "✨", "🌸", "💕", "⭐"];
+  for (let i = 0; i < 28; i++) {
+    const a = Math.random() * 6.28, d = 60 + Math.random() * 160;
+    fx(icons[i % 5], x, y, [{transform: "none", opacity: 1},
+      {transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(180deg)`, opacity: 0}], 1200);
+  }
+}
+const fireworks = () => {
+  for (let i = 0; i < 8; i++)
+    setTimeout(() => burst(Math.random() * innerWidth, Math.random() * innerHeight * .7), i * 450);
+};
+setInterval(() => {   // หัวใจลอยพื้นหลัง
+  if (!document.hidden)
+    fx(["💗", "🤍", "🌸", "✨"][Math.random() * 4 | 0], Math.random() * innerWidth, innerHeight,
+      [{opacity: .8}, {transform: `translateY(-${innerHeight + 40}px) rotate(60deg)`, opacity: 0}], 7000);
+}, 600);
+
+/* ตัดบรรทัดเฉพาะตรงช่องว่าง หรือตรง | เท่านั้น */
+const wrapThai = t => t.split(/(\||\s+)/).map(p =>
+  p === "|" ? "<wbr>" : p.trim() ? `<span class="nw">${p}</span>` : p).join("");
+document.querySelectorAll("[data-th]").forEach(el => el.innerHTML = wrapThai(el.textContent));
+
+/* หน้าแรก */
+$("env").onclick = () => {
+  $("env").classList.add("open");
+  burst();
+  setTimeout(() => show("lock"), 800);
+};
+
+/* หน้ารหัส */
+let code = "", wrong = 0;
+const drawDots = () => $("dots").innerHTML =
+  Array.from({length: 6}, (_, i) => `<span>${code[i] ? "💗" : ""}</span>`).join("");
+function press(k) {
+  if (k === "⌫") code = code.slice(0, -1);
+  else if (code.length < 6) {
+    code += k;
+    $("lockMsg").textContent = "";
+    if (code.length === 6) setTimeout(check, 250);
+  }
+  drawDots();
+}
+function check() {
+  if (code === PASSCODE) {
+    gif("gifLetter", GIFS.letter, "letter");
+    show("letter");
+    burst();
+  } else {
+    $("lockMsg").textContent = ["อีกนิดนึงนะ", "จำไม่ได้เลยหรอนะ"][wrong++ % 2];
+    code = "";
+    drawDots();
+    $("dots").classList.remove("shake");
+    void $("dots").offsetWidth;
+    $("dots").classList.add("shake");
+  }
+}
+["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(k => {
+  const b = document.createElement(k ? "button" : "span");
+  b.textContent = k;
+  if (k) b.onclick = () => press(k);
+  $("pad").appendChild(b);
+});
+addEventListener("keydown", e => {
+  if (!$("lock").classList.contains("on")) return;
+  if (/^\d$/.test(e.key)) press(e.key);
+  if (e.key === "Backspace") press("⌫");
+});
+drawDots();
+
+/* คำถาม 1-3 */
+const QUESTIONS = [
+  {text: "U เป็น|คนน่ารัก|ของ I แบบนี้|ต่อไป|ได้ไหมนะะ", yes: "เป็น", no: "ไม่เป็น"},
+  {text: "I น่าเบื่อนะ U จะเป็น|คนน่ารัก|ของ I จริงๆ|หรอ", yes: "เป็น", no: "ไม่เป็น"},
+  {text: "U มีแค่ I คนเดียว|ได้ไหมนะ I ก็จะ|มีแค่ U คนเดียว|เหมือนกัน|ละนะ", yes: "แน่นอน", no: "ไม่ได้"}
+];
+let q = 0, noCount = 0;
+const yes = $("yes"), no = $("no");
+function size(level) {
+  yes.style.fontSize = 1.1 + level * 0.4 + "rem";
+  no.style.fontSize = 1.1 - level * 0.18 + "rem";
+}
+function quizGif() {
+  gif("gifQuiz", GIFS["q" + (q + 1)][noCount], `q${q + 1} รูปที่ ${noCount + 1}`);
+}
+function loadQuestion() {
+  noCount = 0;
+  $("qText").innerHTML = wrapThai(QUESTIONS[q].text);
+  yes.textContent = QUESTIONS[q].yes;
+  no.textContent = QUESTIONS[q].no;
+  yes.style.order = no.style.order = "";
+  no.hidden = false;
+  $("choices").classList.remove("col");
+  size(0);
+  quizGif();
+}
+no.onclick = () => {
+  noCount++;
+  quizGif();
+  if (noCount === 4) { no.hidden = true; return; }
+  if (q === 1) {
+    if (noCount === 1) no.style.order = -1;   // สลับฝั่ง
+    else size(noCount - 1);
+  } else {
+    if (q === 2) $("choices").classList.add("col");   // ย้ายลงล่าง
+    size(noCount);
+  }
+};
+yes.onclick = () => {
+  burst();
+  if (++q < QUESTIONS.length) loadQuestion();
+  else { gif("gifAsk", GIFS.q4, "q4"); show("ask"); }
+};
+$("more").onclick = () => { loadQuestion(); show("quiz"); };
+
+/* คำถาม 4: ส่งคำตอบเข้าอีเมล */
+$("send").onclick = async () => {
+  const message = $("answer").value.trim();
+  if (!message) { $("sendMsg").textContent = "พิมพ์อะไรหน่อยน้าา"; return; }
+  $("send").disabled = true;
+  $("sendMsg").textContent = "กำลังส่งน้าา...";
+  try {
+    const res = await fetch("https://silentforms.com/api/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", Accept: "application/json"},
+      body: JSON.stringify({
+        accessKey: ACCESS_KEY,
+        subject: "คำตอบจากมุก 💗",
+        from_name: "มุก",
+        message,
+        sf_extra: $("trap").value
+      })
+    });
+    const result = await res.json();
+    if (result.status !== "success") throw new Error(result.message);
+    gif("gifEnd", GIFS.end, "end");
+    show("end");
+    fireworks();
+  } catch (err) {
+    console.error(err);
+    $("sendMsg").textContent = "ส่งไม่สำเร็จ ลองกดอีกทีน้าา";
+    $("send").disabled = false;
+  }
+};
+</script>
+</body>
+</html>
